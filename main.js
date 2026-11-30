@@ -8,7 +8,7 @@ const copyButton = document.getElementById("copy-ip");
 const copyLabel = document.getElementById("copy-label");
 const serverAddress = document.querySelector("#server-address > span");
 
-const SERVER_ADDRESS = "fra15.joinserver.xyz:25721";
+const SERVER_ADDRESS = "floranight.vanilla.men";
 const SERVER_STATUS_URL = "https://api.mcsrvstat.us/3/fra15.joinserver.xyz:25721";
 const STATUS_UPDATE_INTERVAL = 30000;
 const STATUS_REQUEST_TIMEOUT = 5000;
