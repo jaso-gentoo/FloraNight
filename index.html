@@ -1,426 +1,408 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#08070d">
-  <meta name="description" content="FloraNight - Minecraft Server">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="FloraNight - Minecraft Server">
-  <meta property="og:description" content="Мир, созданный его игроками.">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="FloraNight Minecraft survival server. A world shaped by its players.">
+  <meta property="og:title" content="FloraNight Minecraft Server">
+  <meta property="og:description" content="A world shaped by its players. Vanilla++ survival on Minecraft 26.3.">
   <meta property="og:image" content="src/floranight.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <title>FloraNight - Minecraft Server</title>
-  <link rel="icon" href="src/floranight.png" type="image/png">
+  <title>FloraNight Minecraft Server</title>
+  <link rel="icon" type="image/png" href="src/floranight.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="main.js" defer></script>
 </head>
 <body>
-
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
-  <div class="page-noise" aria-hidden="true"></div>
-
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#home" class="brand">
-        <img src="src/floranight.png" alt="FloraNight" class="brand-logo" width="34" height="34" decoding="async">
-        <span>Flora<span class="accent">Night</span></span>
+      <a class="brand" href="#home" aria-label="FloraNight home">
+        <img class="brand-logo" src="src/floranight.png" alt="">
+        <span class="brand-name">FloraNight</span>
       </a>
 
-      <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
-        <a href="#home">HOME</a>
-        <a href="#about">ABOUT US</a>
-        <a href="#features">FEATURES</a>
-        <a href="#rules">RULES</a>
-        <a href="#discord-rules">DISCORD RULES</a>
-        <a href="#coliseum">COLISEUM</a>
-        <a href="#join">JOIN US</a>
+      <nav class="main-navigation" id="main-nav" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#rules">Rules</a>
+        <a href="#discord-rules">Discord</a>
+        <a href="#coliseum">Colosseum</a>
+        <a href="#developers">Team</a>
       </nav>
 
       <div class="header-actions">
-        <a href="https://discord.gg/ubQzWMfy8B" class="discord-link" target="_blank" rel="noopener noreferrer" aria-label="Discord FloraNight">
-          <i class="fa-brands fa-discord"></i>
-          <span>DISCORD</span>
+        <a class="header-discord" href="https://discord.gg/ubQzWMfy8B" target="_blank" rel="noopener noreferrer">
+          <span>Discord</span>
         </a>
-        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
-          <span></span>
-          <span></span>
-        </button>
+        <a class="header-join" href="#join">Join server</a>
       </div>
+
+      <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+        <span></span>
+        <span></span>
+      </button>
     </div>
   </header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="hero-glow hero-glow-one"></div>
-      <div class="hero-glow hero-glow-two"></div>
+    <section class="hero-section page-section" id="home">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <div class="hero-eyebrow">
+              <span class="status-indicator" id="server-status-dot"></span>
+              <span id="server-status">Checking server</span>
+              <span class="eyebrow-divider"></span>
+              <span>Minecraft 26.3</span>
+            </div>
 
-      <div class="container hero-inner">
-        <div class="hero-content">
-          <div class="eyebrow">
-            <span class="status-dot" id="server-status-dot"></span>
-            <span id="server-status">/dev/null</span>
+            <div class="hero-title-row">
+              <h1>A world<br>shaped by <span>you.</span></h1>
+              <img class="hero-emblem" src="src/floranight.png" alt="FloraNight emblem">
+            </div>
+
+            <p class="hero-description">
+              Сервер который отличается от других своей реализацией и даёт вам простор в исследовании сурового мира.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-primary" href="#join">Join the server</a>
+              <a class="button button-secondary" href="#about">Discover FloraNight</a>
+            </div>
           </div>
 
-          <h1>
-            Vanilla++ -
-            <span class="gradient-text">Мир который строишь ты</span>
-          </h1>
+          <aside class="server-overview">
+            <div class="overview-heading">
+              <span>SERVER OVERVIEW</span>
+            </div>
 
-          <p class="hero-description">Классический Minecraft с привычной механикой, развитием и свободой действий.</p>
+            <div class="overview-main">
+              <span class="overview-label">PLAYERS ONLINE</span>
+              <div class="overview-player-count" id="server-online">--</div>
+              <div class="overview-status">
+                <span class="status-indicator" id="server-status-dot-secondary"></span>
+                <span id="server-status-secondary">Checking server</span>
+              </div>
+            </div>
 
-          <div class="hero-actions">
-            <a href="#join" class="button button-primary">
-              JOIN
-              <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <div class="overview-details">
+              <div class="overview-detail">
+                <span>VERSION</span>
+                <strong>26.3</strong>
+              </div>
+              <div class="overview-detail">
+                <span>GAMEPLAY</span>
+                <strong>Vanilla++</strong>
+              </div>
+              <div class="overview-detail overview-detail-wide">
+                <span>SERVER ADDRESS</span>
+                <strong>floranight.vanilla.men</strong>
+              </div>
+            </div>
+
+            <a class="overview-link" href="#join">
+              <span>Connection details</span>
             </a>
-            <a href="#about" class="button button-secondary">ABOUT US</a>
-            <a href="https://discord.gg/ubQzWMfy8B" class="button button-secondary button-discord" target="_blank" rel="noopener noreferrer">
-              <i class="fa-brands fa-discord"></i>
-              DISCORD
-            </a>
-          </div>
-
-          <div class="hero-meta">
-            <div class="meta-item">
-              <span class="meta-value">26.3</span>
-              <span class="meta-label">VERSION</span>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-item">
-              <span class="meta-value" id="server-online">/dev/null</span>
-              <span class="meta-label">ONLINE</span>
-            </div>
-            <div class="meta-divider"></div>
-            <div class="meta-item">
-              <span class="meta-value">Vanilla++</span>
-              <span class="meta-label">SERVER</span>
-            </div>
-          </div>
+          </aside>
         </div>
 
-        <div class="hero-side">
-          <div class="hero-visual">
-            <div class="hero-visual-top">
-              <span>FLORANIGHT / NETWORK</span>
-              <span>EST. 2026</span>
-            </div>
-
-            <div class="hero-visual-stage">
-              <div class="hero-visual-glow"></div>
-              <div class="hero-visual-frame hero-visual-frame-one"></div>
-              <div class="hero-visual-frame hero-visual-frame-two"></div>
-              <div class="hero-visual-logo">
-                <img src="src/floranight.png" alt="FloraNight" width="260" height="260" decoding="async">
-              </div>
-              <span class="hero-visual-coordinate hero-visual-coordinate-one">FN - 001</span>
-              <span class="hero-visual-coordinate hero-visual-coordinate-two">AMETHYST</span>
-            </div>
-
-            <div class="hero-visual-bottom">
-              <span>A DIFFERENT WORLD</span>
-              <span>FLORANIGHT</span>
-            </div>
-          </div>
+        <div class="hero-bottom">
+          <span>EST. FLORANIGHT</span>
+          <span>MINECRAFT SURVIVAL</span>
+          <span>BUILT BY PLAYERS</span>
         </div>
-      </div>
-
-      <div class="hero-bottom">
-        <span>FLORANIGHT NETWORK</span>
-        <span>SCROLL TO EXPLORE <i class="fa-solid fa-arrow-down"></i></span>
       </div>
     </section>
 
-    <section class="about section" id="about">
+    <section class="about-section page-section" id="about">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">01 / ABOUT</div>
-          <h2>About FloraNight</h2>
-          <p>Мир, созданный его игроками.</p>
+        <div class="section-heading">
+          <div class="section-heading-content">
+            <h2>About<br>FloraNight.</h2>
+          </div>
         </div>
 
-        <div class="about-layout reveal">
-          <div class="about-visual">
-            <div class="about-visual-frame">
-              <div class="visual-corner corner-tl"></div>
-              <div class="visual-corner corner-tr"></div>
-              <div class="visual-corner corner-bl"></div>
-              <div class="visual-corner corner-br"></div>
-              <img src="src/floranight.png" alt="FloraNight emblem" class="about-image" width="390" height="390" loading="lazy" decoding="async">
-              <span class="visual-caption">FLORANIGHT / EST. 2026</span>
-            </div>
+        <div class="about-layout">
+          <div class="about-lead">
+            <span class="small-label">ABOUT FLORANIGHT</span>
+            <p class="about-lead-text">Крайне нелёгкая жизнь Сира Евгенфрика...</p>
+            <span class="work-in-progress">WORK IN PROGRESS</span>
           </div>
 
-          <div class="about-text">
-            <h2 class="gradient-text">Work In Progress...</h2>
-            <h3>FloraNight это -</h3>
-            <p>сервер Minecraft с упором на классическое выживание. Здесь игроки самостоятельно исследуют мир, добывают ресурсы, строят поселения и взаимодействуют друг с другом.</p>
-            <p>Мы стараемся сохранить привычный игровой процесс, не перегружая его лишними механиками и системами.</p>
-            <div class="about-stat-row">
-              <div>
-                <strong>Свобода строительства</strong>
-                <span>/ 1 /</span>
-              </div>
-              <div>
-                <strong>Сообщество</strong>
-                <span>/ 2 /</span>
-              </div>
-              <div>
-                <strong>Выживание</strong>
-                <span>/ 3 /</span>
-              </div>
-            </div>
+        <div class="about-copy">
+          <p class="about-copy-lead">FloraNight это...</p>
+          <p>Сервер, на котором вам предстоит встретиться лицом к лицу с трудностями. Ванильный майнкрафт был дополнен механиками, добавляющими элемент реализма в игру.</p>
+        </div>
+      </div>
+
+      <div class="about-facts">
+          <div class="about-fact">
+            <strong>Vanilla++</strong>
+            <span>Выживание с новыми механиками, усложняющими игру. Используются самописные плагины.</span>
+          </div>
+          <div class="about-fact">
+            <strong>Difficulty</strong>
+            <span>Мобы стали более проворными. Окружающая среда имеет температуру. Еда имеет свойство портиться. Персонаж может заболеть.</span>
+          </div>
+          <div class="about-fact">
+            <strong>No pay to win</strong>
+            <span>Без преимуществ за донат.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="features section" id="features">
+    <section class="features-section page-section" id="features">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">02 / FEATURES</div>
-          <h2>Features</h2>
-          <p>Всё, что делает выживание в FloraNight особенным бла бла бла</p>
-        </div>
-
-        <div class="features-grid">
-          <article class="feature-card reveal">
-            <div class="feature-card-top">
-              <span class="feature-index">01 / GAMEPLAY</span>
-              <span class="feature-icon"><i class="fa-solid fa-earth-americas"></i></span>
-            </div>
-            <div class="feature-line"><span></span></div>
-            <h3>Beyond Vanilla</h3>
-            <p>Классический геймплей без лишнего мусора. Мы добавили только то, что действительно делает игру удобнее и живее.</p>
-            <span class="feature-link">VANILLA++</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-card-top">
-              <span class="feature-index">02 / QUALITY</span>
-              <span class="feature-icon"><i class="fa-solid fa-sliders"></i></span>
-            </div>
-            <div class="feature-line"><span></span></div>
-            <h3>Enhanced Gameplay</h3>
-            <p>Небольшие улучшения, которые не ломают баланс: удобные механики, продуманные мелочи и аккуратные доработки.</p>
-            <span class="feature-link">QUALITY OF LIFE</span>
-          </article>
-
-          <article class="feature-card reveal">
-            <div class="feature-card-top">
-              <span class="feature-index">03 / COMMUNITY</span>
-              <span class="feature-icon"><i class="fa-solid fa-users"></i></span>
-            </div>
-            <div class="feature-line"><span></span></div>
-            <h3>Living Community</h3>
-            <p>Общие проекты, события и дружелюбная атмосфера без доната.</p>
-            <span class="feature-link">COMMUNITY</span>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="rules section" id="rules">
-      <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">03 / MINECRAFT RULES</div>
-          <h2>Minecraft Rules</h2>
-          <p>• Незнание правил не освобождает вас от ответственности.</p>
-        </div>
-
-        <div class="rules-grid">
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">01</span>
-              <i class="fa-solid fa-shield-halved rule-icon"></i>
-            </div>
-            <h3>Exploits</h3>
-            <p>Запрещено использование читов, модификаций и программ, дающих преимущество. Эксплуатация багов и дюпов запрещена. Запрещено создавать лаг-машины или умышленно нагружать сервер.</p>
-          </article>
-
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">02</span>
-              <i class="fa-solid fa-gamepad rule-icon"></i>
-            </div>
-            <h3>Gameplay</h3>
-            <p>Запрещено строительство вплотную к спавну. Запрещено гриферство, убийства без весомой на то причины и т.д.</p>
-          </article>
-
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">03</span>
-              <i class="fa-solid fa-comments rule-icon"></i>
-            </div>
-            <h3>Chat</h3>
-            <p>Запрещен спам / флуд / злоупотребление CAPS в чате. Расизм, фашизм, межнациональная рознь недопустимы. Распространение личных данных других игроков запрещено.</p>
-          </article>
-
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">04</span>
-              <i class="fa-solid fa-scale-balanced rule-icon"></i>
-            </div>
-            <h3>Integrity</h3>
-            <p>Запрещен обход наказаний любыми способами, в том числе через другие аккаунты или с помощью других игроков. Ввод в заблуждение администрации запрещен.</p>
-          </article>
-
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">05</span>
-              <i class="fa-solid fa-gavel rule-icon"></i>
-            </div>
-            <h3>Staff</h3>
-            <p>Решение администрации является заключительным и администрация имеет полное право выдать вам наказание в случае нарушения без объяснений</p>
-          </article>
-        </div>
-
-        <div class="rules-note reveal">
-          <i class="fa-solid fa-circle-info"></i>
-          <div class="rules-note-text">
-            <p>„Иногда чтобы хахаха, нужно хахахаха... За-заходи на сервер.“</p>
-            <p class="rules-note-author">Максим Романович, нигерийский деятель культуры</p>
+        <div class="section-heading">
+          <div class="section-heading-content">
+            <h2>More than<br>just survival.</h2>
           </div>
         </div>
+
+        <div class="features-intro">
+          <p>Да хуй знает что писать сюда</p>
+        </div>
+
+        <div class="feature-list">
+          <article class="feature-item">
+            <div class="feature-content">
+              <h3>Целостность предметов</h3>
+              <p>У предметов за исключением брони, оружия и инструментов есть целостность. Следите за состоянием своих вещей.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-content">
+              <h3>Срок годности еды</h3>
+              <p>Еда портится со временем. Насыщение зависит от целостности: еда с целостностью 50% даёт 50% насыщения.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-content">
+              <h3>Здоровье</h3>
+              <p>Запас здоровья ограничен: у вас всего 5 сердец, то есть 10 HP. Думайте прежде чем совершать ночную вылазку без снаряжения.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-content">
+              <h3>Температура</h3>
+              <p>Согреться можно рядом с источниками тепла, а также держа источник тепла в руке. В воде вам становится холоднее нежели на суше. Средняя температура зависит от биома и окружения.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-content">
+              <h3>Вода</h3>
+              <p>Вода больше не ваш друг. Вода очень быстро охлаждает ваш организм что может привести к смерти.</p>
+            </div>
+          </article>
+
+          <article class="feature-item">
+            <div class="feature-content">
+              <h3>Болезни</h3>
+              <p>Съев сырое мясо вы заболеете, но выпив молоко вы сможете сократить время болезни.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="rules-note">
+          <blockquote>Found a bug?</blockquote>
+          <span class="note-author">Please report it on our Discord.</span><br>
+          <a class="text-link" href="https://discord.gg/KhpBNTnpNt" target="_blank" rel="noopener noreferrer">Report a bug</a>
+        </div>
       </div>
     </section>
 
-    <section class="rules section" id="discord-rules">
+    <section class="rules-section page-section" id="rules">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">04 / DISCORD RULES</div>
-          <h2>Discord Rules</h2>
-          <p>• Незнание правил не освобождает вас от ответственности.</p>
+        <div class="section-heading">
+          <span class="section-index">03 <span>/</span> RULES</span>
+          <div class="section-heading-content">
+            <span class="section-kicker">MINECRAFT SERVER</span>
+            <h2>Play fair.<br>Respect others.</h2>
+          </div>
         </div>
 
-        <div class="rules-grid">
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">01</span>
-              <i class="fa-solid fa-comments rule-icon"></i>
+        <div class="rules-intro">
+          <p>Правила игрового сервера.</p>
+          <span>SERVER RULES</span>
+        </div>
+
+        <div class="rules-list">
+          <article class="rule-item">
+            <span class="rule-number">01</span>
+            <div class="rule-content">
+              <h3>Exploits</h3>
+              <p>Запрещено использование читов, модификаций и программ, дающих преимущество. Эксплуатация багов и дюпов запрещена. Запрещено создавать лаг-машины или умышленно нагружать сервер.</p>
             </div>
-            <h3>Links & Content</h3>
-            <p>Запрещено публиковать вредоносные ссылки, подозрительные файлы, NSFW-контент и материалы, нарушающие правила Discord.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">02</span>
-              <i class="fa-solid fa-link-slash rule-icon"></i>
+          <article class="rule-item">
+            <span class="rule-number">02</span>
+            <div class="rule-content">
+              <h3>Gameplay</h3>
+              <p>Запрещено строительство вплотную к спавну. Запрещено гриферство, убийства без весомой на то причины и т.д.</p>
             </div>
-            <h3>Spam & Advertising</h3>
-            <p>Запрещен спам / флуд / злоупотребление CAPS в чате. Расизм, фашизм, межнациональная рознь недопустимы. Распространение личных данных других игроков запрещено. Запрещена нежелательная реклама и публикация приглашений на другие серверы без разрешения администрации.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">03</span>
-              <i class="fa-solid fa-bullhorn rule-icon"></i>
+          <article class="rule-item">
+            <span class="rule-number">03</span>
+            <div class="rule-content">
+              <h3>Chat</h3>
+              <p>Запрещен спам / флуд / злоупотребление CAPS в чате. Расизм, фашизм, межнациональная рознь недопустимы. Распространение личных данных других игроков запрещено.</p>
             </div>
-            <h3>Voice Chat</h3>
-            <p>Запрещены намеренные помехи общению, звуковой спам, злоупотребление Soundpad, VoiceMod и т.д., и чрезмерно громкие звуки.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">04</span>
-              <i class="fa-solid fa-microphone-lines rule-icon"></i>
+          <article class="rule-item">
+            <span class="rule-number">04</span>
+            <div class="rule-content">
+              <h3>Integrity</h3>
+              <p>Запрещен обход наказаний любыми способами, в том числе через другие аккаунты или с помощью других игроков. Ввод в заблуждение администрации запрещен.</p>
             </div>
-            <h3>Tickets</h3>
-            <p>Запрещено намеренное создание тикетов в целях спама и т.д.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">05</span>
-              <i class="fa-solid fa-gavel rule-icon"></i>
+          <article class="rule-item">
+            <span class="rule-number">05</span>
+            <div class="rule-content">
+              <h3>Staff</h3>
+              <p>Решение администрации является заключительным и администрация имеет полное право выдать вам наказание в случае нарушения без объяснений</p>
             </div>
-            <h3>Staff</h3>
-            <p>Решение администрации является заключительным и администрация имеет полное право выдать вам наказание в случае нарушения без объяснений</p>
           </article>
         </div>
 
-        <div class="rules-note reveal">
-          <i class="fa-solid fa-circle-info"></i>
-          <div class="rules-note-text">
+        <div class="rules-note">
+          <blockquote>„Иногда чтобы хахаха, нужно хахахаха... За-заходи на сервер.“</blockquote>
+          <span class="note-author">Максим Романович, нигерийский деятель культуры</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="discord-rules-section page-section" id="discord-rules">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-index">04 <span>/</span> DISCORD</span>
+          <div class="section-heading-content">
+            <span class="section-kicker">COMMUNITY GUIDELINES</span>
+            <h2>Keep it<br>comfortable.</h2>
+          </div>
+        </div>
+
+        <div class="rules-intro">
+          <p>Правила Discord-сервера.</p>
+          <span>DISCORD RULES</span>
+        </div>
+
+        <div class="rules-list">
+          <article class="rule-item">
+            <span class="rule-number">01</span>
+            <div class="rule-content">
+              <h3>Links &amp; Content</h3>
+              <p>Запрещено публиковать вредоносные ссылки, подозрительные файлы, NSFW-контент и материалы, нарушающие правила Discord.</p>
+            </div>
+          </article>
+
+          <article class="rule-item">
+            <span class="rule-number">02</span>
+            <div class="rule-content">
+              <h3>Spam &amp; Advertising</h3>
+              <p>Запрещен спам / флуд / злоупотребление CAPS в чате. Расизм, фашизм, межнациональная рознь недопустимы. Распространение личных данных других игроков запрещено. Запрещена нежелательная реклама и публикация приглашений на другие серверы без разрешения администрации.</p>
+            </div>
+          </article>
+
+          <article class="rule-item">
+            <span class="rule-number">03</span>
+            <div class="rule-content">
+              <h3>Voice Chat</h3>
+              <p>Запрещены намеренные помехи общению, звуковой спам, злоупотребление Soundpad, VoiceMod и т.д., и чрезмерно громкие звуки.</p>
+            </div>
+          </article>
+
+          <article class="rule-item">
+            <span class="rule-number">04</span>
+            <div class="rule-content">
+              <h3>Tickets</h3>
+              <p>Запрещено намеренное создание тикетов в целях спама и т.д.</p>
+            </div>
+          </article>
+
+          <article class="rule-item">
+            <span class="rule-number">05</span>
+            <div class="rule-content">
+              <h3>Staff</h3>
+              <p>Решение администрации является заключительным и администрация имеет полное право выдать вам наказание в случае нарушения без объяснений</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="rules-note discord-note">
+          <div class="discord-quote-lines">
             <p>Однажды один дед сказал:</p>
-            <p>„Покажи мне деньги, и я покажу тебе, где находится сервер“.</p>
+            <blockquote>„Покажи мне деньги, и я покажу тебе, где находится мой сервер“.</blockquote>
             <p>Этим дедом был...</p>
             <p>Хъаыъъъъъъъъъъъъъъъъъэаъ...</p>
-            <p class="rules-note-author">Роман Максимович, нигерийский деятель культуры</p>
           </div>
-          <a href="https://discord.gg/ubQzWMfy8B" class="rules-note-link" target="_blank" rel="noopener noreferrer">
-            <i class="fa-brands fa-discord"></i>
-            DISCORD
-          </a>
+          <span class="note-author">Роман Максимович, нигерийский деятель культуры</span>
+          <a class="text-link" href="https://discord.gg/ubQzWMfy8B" target="_blank" rel="noopener noreferrer">Join our Discord</a>
         </div>
       </div>
     </section>
 
-    <section class="rules section" id="coliseum">
+    <section class="coliseum-section page-section" id="coliseum">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">05 / COLOSSEUM</div>
-          <h2>Coliseum</h2>
-          <p>Правила проведения поединков на арене FloraNight.</p>
+        <div class="section-heading">
+          <span class="section-index">05 <span>/</span> COLOSSEUM</span>
+          <div class="section-heading-content">
+            <span class="section-kicker">EVENTS AND ACTIVITIES</span>
+            <h2>Enter the<br>Colosseum.</h2>
+          </div>
         </div>
 
-        <div class="rules-grid">
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">01</span>
-              <i class="fa-solid fa-handshake rule-icon"></i>
-            </div>
+        <div class="coliseum-intro">
+          <p>Отдельное пространство для состязаний и событий.</p>
+          <span class="event-label"><span></span> WORK IN PROGRESS</span>
+        </div>
+
+        <div class="coliseum-grid">
+          <article class="coliseum-item">
+            <span class="rule-number">01</span>
             <h3>Challenge</h3>
             <p>Любой игрок может вызвать другого на поединок публично или через администрацию. Вызванный игрок вправе принять или отклонить его. Проведение боя возможно только после согласия обеих сторон и одобрения администрации, которая вправе отказать в организации.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">02</span>
-              <i class="fa-solid fa-clipboard-list rule-icon"></i>
-            </div>
+          <article class="coliseum-item">
+            <span class="rule-number">02</span>
             <h3>Organization</h3>
             <p>Администрация организует поединок. До его начала стороны согласовывают количество и продолжительность раундов, перерывы, разрешённое снаряжение, ограничения и условия победы. После начала боя менять утверждённые условия запрещено.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">03</span>
-              <i class="fa-solid fa-khanda rule-icon"></i>
-            </div>
+          <article class="coliseum-item">
+            <span class="rule-number">03</span>
             <h3>Match Rules</h3>
             <p>Поединок начинается только по команде организатора. Участники обязаны находиться на стартовых позициях и не покидать арену. Вмешательство третьих лиц, а также использование неразрешённых предметов, зелий и игровых механик запрещено. Организатор вправе приостановить или остановить бой.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">04</span>
-              <i class="fa-solid fa-trophy rule-icon"></i>
-            </div>
+          <article class="coliseum-item">
+            <span class="rule-number">04</span>
             <h3>Victory Conditions</h3>
             <p>Победитель определяется по заранее согласованным условиям: количеству выигранных раундов, поражению соперника или решению судей. Отказ от боя и нарушение правил могут привести к техническому поражению. При равном результате организаторы вправе назначить дополнительный раунд.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">05</span>
-              <i class="fa-solid fa-gavel rule-icon"></i>
-            </div>
+          <article class="coliseum-item">
+            <span class="rule-number">05</span>
             <h3>Judging</h3>
             <p>Администрация выступает организатором и судьёй поединка. Её решения обязательны для участников. За нарушения предусмотрены предупреждение, дисквалификация или техническое поражение. Спорные ситуации рассматриваются администрацией, а вмешательство в бой может повлечь наказание.</p>
           </article>
 
-          <article class="rule-card reveal">
-            <div class="rule-head">
-              <span class="rule-number">06</span>
-              <i class="fa-solid fa-flag-checkered rule-icon"></i>
-            </div>
+          <article class="coliseum-item">
+            <span class="rule-number">06</span>
             <h3>Completion</h3>
             <p>После окончания боя организатор объявляет результат. Участники обязаны соблюдать спортивное поведение независимо от исхода поединка. Результат может быть внесён в историю Колизея. Повторный вызов допускается по согласованию игроков и администрации.</p>
           </article>
@@ -428,98 +410,122 @@
       </div>
     </section>
 
-    <section class="join section" id="join">
+    <section class="page-section rules-section team-section" id="developers">
       <div class="container">
-        <div class="section-heading reveal">
-          <div class="section-kicker">06 / JOIN US</div>
-          <h2>Join FloraNight</h2>
-          <p>Я соседку утопил...</p>
+        <div class="section-heading">
+          <div class="section-heading-content">
+            <h2>Project<br>team</h2>
+          </div>
         </div>
 
-        <div class="join-panel reveal">
-          <div class="join-decoration"></div>
+        <div class="team-grid">
+          <article class="team-card">
+            <img class="team-avatar" src="src/jaso.png" alt="Jasō" loading="lazy">
+            <h3>Jasō #portage</h3>
+            <span class="team-role">Staff</span>
+            <p>Разработка, вёрстка, тестирование, строительство.</p>
+            <a class="team-github" href="https://github.com/jaso-gentoo" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/github.svg" alt="">
+              <span>GitHub</span>
+            </a>
+          </article>
 
-          <div class="join-content">
-            <div class="join-label">
-              <i class="fa-solid fa-server"></i>
-              SERVER CONNECTION
-            </div>
+          <article class="team-card">
+            <img class="team-avatar" src="src/zqwer.jpg" alt="zqwer" loading="lazy">
+            <h3>zqwer</h3>
+            <span class="team-role">Staff</span>
+            <p>Курирование.</p>
+            <a class="team-github" href="https://github.com/1z1zqwer" target="_blank" rel="noopener noreferrer">
+              <img src="https://cdn.jsdelivr.net/npm/simple-icons@15.0.0/icons/github.svg" alt="">
+              <span>GitHub</span>
+            </a>
+          </article>
 
-            <h3>Ready to join?</h3>
-            <p>Подключайся к FloraNight и становись частью нашего мира.</p>
-
-            <div class="server-address" id="server-address">
-              <span></span>
-              <button id="copy-ip" type="button" aria-label="Скопировать IP">
-                <span id="copy-label">COPY IP</span>
-                <i class="fa-regular fa-copy"></i>
-              </button>
-            </div>
-
-            <div class="join-actions">
-              <a href="https://discord.gg/ubQzWMfy8B" class="button button-discord-solid" target="_blank" rel="noopener noreferrer">
-                <i class="fa-brands fa-discord"></i>
-                JOIN DISCORD
-              </a>
-              <div class="join-version">
-                <span>VERSION</span>
-                <strong>26.3</strong>
-                <span class="join-version-divider"></span>
-                <span>TYPE</span>
-                <strong>Vanilla++</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="join-side">
-            <div class="join-emblem">
-              <div class="join-emblem-ring join-emblem-ring-one"></div>
-              <div class="join-emblem-ring join-emblem-ring-two"></div>
-              <div class="join-emblem-core">
-                <img src="src/floranight.png" alt="FloraNight" loading="lazy" decoding="async">
-              </div>
-            </div>
-            <span>FLORANIGHT NETWORK / 2026</span>
-          </div>
+          <article class="team-card">
+            <img class="team-avatar" src="src/sqxds.png" alt="sqxds" loading="lazy">
+            <h3>sqxds</h3>
+            <span class="team-role">Tester</span>
+            <p>Тестирование.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="quote-section">
-      <div class="container">
-        <div class="quote-panel reveal">
-          <div class="quote-kicker">A WORD FROM SIR EVGENFRIK</div>
-          <div class="quote-mark">“</div>
-          <blockquote>
-            ну погнали<br>
-            ну будем<br>
-            ну тронулись<br>
-            ну поехали<br>
-            ну рванули<br>
-            ну давай<br>
-            ну начали<br>
-            ну-ну полетели<br>
-            ну понеслась<br>
-            ну попёрли<br>
-            ну двинули<br>
-            ну всё старт<br>
-            ну пошла жара<br>
-            ну действуем<br>
-            ну с места<br>
-            ну приступаем<br>
-            ну вперёд<br>
-            ну работаем<br>
-            ну за дело<br>
-            ну гоним<br>
-            ну включаемся<br>
-            ну в путь<br>
-            ну по полной<br>
-            ну запрягаем<br>
-            ну с песней...
+    <section class="quote-section sir-quote-section">
+      <div class="container quote-container">
+        <div class="quote-heading">
+          <span class="section-index">Грузно...</span>
+        </div>
+
+        <div class="sir-quote-composition">
+          <span class="sir-quote-label">Сир Евгенфрик</span>
+          <blockquote class="main-quote">
+            <span>"ну погнали</span>
+            <span>ну будем</span>
+            <span>ну тронулись</span>
+            <span>ну поехали</span>
+            <span>ну рванули</span>
+            <span>ну давай</span>
+            <span>ну начали</span>
+            <span>ну-ну полетели</span>
+            <span>ну понеслась</span>
+            <span>ну попёрли</span>
+            <span>ну двинули</span>
+            <span>ну всё старт</span>
+            <span>ну пошла жара</span>
+            <span>ну действуем</span>
+            <span>ну с места</span>
+            <span>ну приступаем</span>
+            <span>ну вперёд</span>
+            <span>ну работаем</span>
+            <span>ну за дело</span>
+            <span>ну гоним</span>
+            <span>ну включаемся</span>
+            <span>ну в путь</span>
+            <span>ну по полной</span>
+            <span>ну запрягаем</span>
+            <span>ну с песней..."</span>
           </blockquote>
-          <div class="quote-author">
-            <span class="quote-author-dash">-</span>
-            Сир Евгенфрик
+        </div>
+      </div>
+    </section>
+
+    <section class="join-section page-section" id="join">
+      <div class="container">
+        <div class="section-heading">
+          <span class="section-index">06 <span>/</span> JOIN</span>
+          <div class="section-heading-content">
+            <span class="section-kicker">YOUR STORY STARTS HERE</span>
+            <h2>Find your<br>place here.</h2>
+          </div>
+        </div>
+
+        <div class="join-layout">
+          <div class="join-content">
+            <p class="join-lead">Ready to join FloraNight?</p>
+            <p class="join-description">Подключайтесь к серверу, исследуйте мир и станьте частью сообщества.</p>
+            <a class="button button-primary" href="https://discord.gg/ubQzWMfy8B" target="_blank" rel="noopener noreferrer">Join Discord</a>
+          </div>
+
+          <div class="connection-panel">
+            <div class="connection-heading">
+              <span>CONNECTION DETAILS</span>
+              <span>MINECRAFT JAVA</span>
+            </div>
+
+            <div class="connection-address">
+              <span class="connection-label">SERVER ADDRESS</span>
+              <div class="server-address" id="server-address"><span>floranight.vanilla.men</span></div>
+              <button class="copy-button" id="copy-ip" type="button">
+                <span>COPY ADDRESS</span>
+                <span id="copy-label">COPY IP</span>
+              </button>
+            </div>
+
+            <div class="connection-footer">
+              <span>VERSION</span>
+              <span>26.3</span>
+            </div>
           </div>
         </div>
       </div>
@@ -527,20 +533,30 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <a href="#home" class="brand footer-brand">
-        <img src="src/floranight.png" alt="" class="brand-logo" width="28" height="28" loading="lazy" decoding="async">
-        <span>Flora<span class="accent">Night</span></span>
-      </a>
-      <span class="footer-copy">© 2026 FLORANIGHT. FloraNight is not an official Minecraft product and is not affiliated with or endorsed by Mojang or Microsoft.</span>
-      <div class="footer-links">
-        <a href="https://discord.gg/ubQzWMfy8B" class="footer-social" target="_blank" rel="noopener noreferrer" aria-label="Discord">
-          <i class="fa-brands fa-discord"></i>
+    <div class="container">
+      <div class="footer-main">
+        <a class="brand footer-brand" href="#home" aria-label="FloraNight home">
+          <img class="brand-logo" src="src/floranight.png" alt="">
+          <span class="brand-name">FloraNight</span>
         </a>
-        <a href="#home" class="footer-top">BACK TO TOP <i class="fa-solid fa-arrow-up"></i></a>
+
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="#about">About</a>
+          <a href="#features">Features</a>
+          <a href="#rules">Rules</a>
+          <a href="#coliseum">Colosseum</a>
+          <a href="https://discord.gg/ubQzWMfy8B" target="_blank" rel="noopener noreferrer">Discord</a>
+          <a href="#developers">Team</a>
+        </nav>
+
+        <a class="back-to-top" href="#home">Back to top</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>FLORANIGHT</span>
+        <span>A Minecraft Vanilla++ survival server.</span>
       </div>
     </div>
   </footer>
-
 </body>
 </html>
